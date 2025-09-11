@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+#
+# Print a triple noticeable separator.
+#
+#   $ sep; ls -l
+#
+
+echo -e "\e[1;31m"
+for T in . . .; do echo "— ● — ● — ● — ● — ● — ● — ● — ● — ● — ● — ● — ● — ● — ● — ● — ● — ● — ● — ● —"; done
+echo -e "\e[0m"
