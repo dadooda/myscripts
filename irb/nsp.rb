@@ -143,7 +143,12 @@ EOT
       accu << [mm, ar.sort]
     end
 
+    #
     # Print the result.
+    #
+
+    puts
+
     accu.each_with_index do |elem, i|
       mm, ar = elem
 
