@@ -1,0 +1,67 @@
+#!/usr/bin/env ruby
+
+#
+# Read STDIN or the given file line by line.
+# Print brief info on each line and the file as a whole.
+#
+#   strsum file.txt
+#   strsum
+#
+
+require "digest"
+
+#--------------------------------------- Config
+
+# Width of hash displayed.
+C_HASH_WIDTH = 6
+
+# Line type labels.
+C_TAGS = {
+  line: "lin",
+  summary: "sum",
+}
+
+# Screen width.
+C_WIDTH = 80
+
+#--------------------------------------- Main
+
+# @param [Array<String>] argv
+# @return [Integer]
+def main(argf = ARGF)
+  t_line = C_TAGS.fetch(:line)
+  t_summary = C_TAGS.fetch(:summary)
+
+  total_hash = ""     # "Sliding" hash.
+  total_lines = 0
+  total_size = 0
+
+  argf.each_with_index do |content, i|
+    # NOTE: Compute hashes on `content` as is.
+    hash = Digest::MD5.hexdigest(content)
+    total_hash = Digest::MD5.hexdigest("#{total_hash}#{content}")
+
+    total_lines += 1
+    total_size += content.size
+
+    # Build output data.
+    ar = []
+    ar << "#{t_line} "
+    ar << "h:#{hash.slice(0, C_HASH_WIDTH)} "
+    ar << "i:#{i} "
+
+    size = ar.map(&:size).sum
+    ar << content.chomp.slice(0, C_WIDTH - size)
+
+    # Print it.
+    puts ar.join
+  end
+
+  puts "#{t_summary} h:#{total_hash.slice(0, C_HASH_WIDTH)} tlin:#{total_lines} tsize:#{total_size}"
+
+  0
+end
+
+#---------------------------------------
+
+exit(main)
