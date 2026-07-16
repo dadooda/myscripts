@@ -23,5 +23,4 @@ cat <<EOT
 /.kilo/*
 /.vscode/*
 !/.vscode/*.json
-
 EOT
