@@ -5,6 +5,7 @@
 #
 
 cat <<EOT
+
 # Old etc.
 *.old*
 *.orig
@@ -17,10 +18,10 @@ cat <<EOT
 # Intermediate vendor solutions.
 /vendor/
 
-# Shared VS Code settings.
+# VS Code.
+/*.code-workspace
+/.kilo/*
 /.vscode/*
 !/.vscode/*.json
 
-# Custom VS Code settings.
-/*.code-workspace
 EOT
